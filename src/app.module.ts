@@ -4,7 +4,9 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import configuration from './common/config/configuration';
 import { validate } from './common/config/env.validation';
-import { RestModule } from './modules/rest';
+import { SkatersModule } from './modules/skaters';
+import { SourcesModule } from './modules/sources';
+import { TricksModule } from './modules/tricks';
 
 @Module({
   imports: [
@@ -14,7 +16,9 @@ import { RestModule } from './modules/rest';
       validate,
       envFilePath: '.env',
     }),
-    RestModule,
+    TricksModule,
+    SkatersModule,
+    SourcesModule,
   ],
   controllers: [AppController],
   providers: [AppService],

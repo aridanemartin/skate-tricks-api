@@ -10,6 +10,6 @@ export class AppController {
   @ApiOperation({ summary: 'Health check endpoint' })
   @ApiResponse({ status: 200, description: 'Application is running' })
   getHello(): string {
-    return this.appService.getHello();
+    return this._appService.getHello();
   }
 }

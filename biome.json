@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.3.8/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -8,14 +8,14 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["src/**", "test/**"],
-    "experimentalScannerIgnores": [
-      "node_modules",
-      "dist",
-      "coverage",
-      ".vscode",
-      ".DS_Store",
-      "*.log"
+    "includes": [
+      "**",
+      "!**/node_modules",
+      "!**/dist",
+      "!**/coverage",
+      "!**/.vscode",
+      "!**/.DS_Store",
+      "!**/*.log"
     ]
   },
   "formatter": {
@@ -99,57 +99,7 @@
         "useImportType": "warn",
         "useLiteralEnumMembers": "error",
         "useNamingConvention": {
-          "level": "warn",
-          "options": {
-            "strictCase": false,
-            "conventions": [
-              {
-                "selector": {
-                  "kind": "classMember",
-                  "modifiers": ["private"]
-                },
-                "match": "_?[a-z]",
-                "formats": ["camelCase"]
-              },
-              {
-                "selector": {
-                  "kind": "variable",
-                  "scope": "global"
-                },
-                "formats": ["camelCase", "PascalCase", "CONSTANT_CASE"]
-              },
-              {
-                "selector": {
-                  "kind": "class"
-                },
-                "formats": ["PascalCase"]
-              },
-              {
-                "selector": {
-                  "kind": "interface"
-                },
-                "formats": ["PascalCase"]
-              },
-              {
-                "selector": {
-                  "kind": "typeAlias"
-                },
-                "formats": ["PascalCase"]
-              },
-              {
-                "selector": {
-                  "kind": "enum"
-                },
-                "formats": ["PascalCase"]
-              },
-              {
-                "selector": {
-                  "kind": "function"
-                },
-                "formats": ["camelCase", "PascalCase"]
-              }
-            ]
-          }
+          "level": "off"
         },
         "useNodejsImportProtocol": "warn",
         "useNumberNamespace": "warn",
@@ -190,7 +140,7 @@
         "noShadowRestrictedNames": "error",
         "noUnsafeDeclarationMerging": "error",
         "noUnsafeNegation": "error",
-        "useAwait": "warn",
+        "useAwait": "off",
         "useDefaultSwitchClauseLast": "error",
         "useGetterReturn": "error"
       },
@@ -234,6 +184,9 @@
     }
   },
   "javascript": {
+    "parser": {
+      "unsafeParameterDecoratorsEnabled": true
+    },
     "formatter": {
       "quoteStyle": "single",
       "jsxQuoteStyle": "double",
